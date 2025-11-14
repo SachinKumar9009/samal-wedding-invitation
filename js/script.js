@@ -110,9 +110,9 @@ var styles2 = [
     , 'font-size: 32px'
 ].join(';');
 
-console.log('\n\n%c SAVE THE DATE: Mar 06, 2024!', styles);
+console.log('\n\n%c SAVE THE DATE: Nov 26, 2025!', styles);
 
-console.log('%cYour presence is requested!%c\n\nRegards: Pradhan Family', styles1, styles2);
+console.log('%cYour presence is requested!%c\n\nRegards: Samal Family', styles1, styles2);
 
 console.log(
     `%cShaadi me zaroor aana!\n\n`,

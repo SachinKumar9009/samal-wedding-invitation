@@ -1,321 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dusmanta & Shakuntala | 26 Nov</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="favicon.png" type="image/png">
+  <title>Dusmanta & Shakuntala | 26 Nov 2025</title>
 
   <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
-    :root {
-      --peach: #f28b82;
-      --rose: #c44f3d;
-      --light-peach: #fff1ed;
-      --gold: #d4a5a5;
-      --text: #4a2c1f;
-      --bg: linear-gradient(135deg, #fdf6f3 0%, #f9e9e3 100%);
+    :root{
+      --peach:#f28b82;
+      --rose:#c44f3d;
+      --light:#fff1ed;
+      --gold:#d4a5a5;
+      --text:#4a2c1f;
+    }
+    *{box-sizing:border-box;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,#fdf6f3 0%,#f9e9e3 100%);
+      color:var(--text);
+      margin:0;
+      overflow-x:hidden;
+      position:relative;
     }
 
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      position: relative;
-      min-height: 100vh;
+    /* Sakura Falling */
+    .sakura-falling{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      pointer-events:none;z-index:0;overflow:hidden;
+    }
+    .sakura{
+      background:url('https://img.icons8.com/color/96/000000/violet-flower.png') center/contain no-repeat;
+      position:absolute;opacity:0.7;
+      animation:fall linear infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-10vh) rotate(0deg);opacity:0.8;}
+      100%{transform:translateY(110vh) rotate(360deg);opacity:0.1;}
     }
 
-    /* Parallax BG */
-    .parallax {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
-      opacity: 0.07;
-      z-index: -2;
+    /* Hero */
+    .hero{text-align:center;padding:3rem 1rem;}
+    .hero h1{font-family:'Dancing Script',cursive;font-size:3.8rem;color:var(--rose);margin:0.5rem 0;}
+    .hero .ring-gif{animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+    .hero .subtitle{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--rose);letter-spacing:1px;}
+
+    .section-title{font-family:'Dancing Script',cursive;font-size:2.3rem;color:var(--rose);text-align:center;margin:2rem 0 1rem;}
+
+    .card-peach{
+      background:rgba(255,241,237,.95);border:none;border-radius:1rem;
+      box-shadow:0 10px 30px rgba(242,139,130,.2);padding:1.8rem;margin-bottom:1.8rem;
+      backdrop-filter:blur(5px);
     }
 
-    /* Sakura */
-    .sakura-falling {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+    .btn-rose{
+      background:var(--peach);color:#fff;border:none;border-radius:50px;
+      padding:.8rem 1.6rem;font-weight:500;box-shadow:0 4px 15px rgba(242,139,130,.4);
+      transition:.3s;
     }
-    .sakura {
-      background: url('https://img.icons8.com/color/96/000000/violet-flower.png') center/contain no-repeat;
-      position: absolute;
-      opacity: 0.7;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.1; }
+    .btn-rose:hover{
+      background:var(--rose);transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(196,79,61,.5);
     }
 
-    /* Fade-in */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeIn 1s ease-out forwards;
+    .countdown-item{
+      background:linear-gradient(135deg,#ff9a8b,#ff6f61);color:#fff;
+      border-radius:1rem;padding:1rem .6rem;text-align:center;font-weight:bold;
+      min-width:70px;box-shadow:0 6px 15px rgba(0,0,0,.15);
     }
-    @keyframes fadeIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .countdown-item:nth-child(2){background:linear-gradient(135deg,#ffb366,#ff8c42);}
+    .countdown-item:nth-child(3){background:linear-gradient(135deg,#d4a5a5,#e6c3c3);}
+    .countdown-item:nth-child(4){background:linear-gradient(135deg,#a0e7e5,#7bdff2);}
 
-    /* Ring Pulse */
-    .ring-gif {
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
+    .table-custom{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.1);}
+    .table-custom th{background:var(--peach);color:#fff;font-weight:600;text-align:center;}
 
-    /* Typography */
-    .title-name {
-      font-family: 'Dancing Script', cursive;
-      font-size: 3.8rem;
-      color: var(--rose);
-      margin: 0.5rem 0;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    .hindi-quote{
+      font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--rose);
+      text-align:center;padding:2.5rem 1.5rem;margin:2.5rem auto;max-width:90%;
+      background:rgba(255,255,255,.7);border-radius:1rem;
+      box-shadow:0 8px 25px rgba(0,0,0,.1);position:relative;
     }
-    .subtitle {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--rose);
-      letter-spacing: 1px;
-    }
-    .section-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.3rem;
-      color: var(--rose);
-      text-align: center;
-      margin: 2rem 0 1rem;
-    }
-
-    /* Cards - Medium Rounded */
-    .card-peach {
-      background: rgba(255, 241, 237, 0.95);
-      border: none;
-      border-radius: 1rem !important; /* Medium rounded */
-      box-shadow: 0 10px 30px rgba(242, 139, 130, 0.2);
-      padding: 1.8rem;
-      margin-bottom: 1.8rem;
-      backdrop-filter: blur(5px);
-    }
-
-    /* Glowing Buttons */
-    .btn-rose {
-      background: var(--peach);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      padding: 0.8rem 1.6rem;
-      font-weight: 500;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 15px rgba(242, 139, 130, 0.4);
-      transition: all 0.3s ease;
-    }
-    .btn-rose:hover, .btn-rose:active {
-      background: var(--rose);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(196, 79, 61, 0.5);
-    }
-
-    /* Countdown */
-    .countdown-item {
-      background: linear-gradient(135deg, #ff9a8b, #ff6f61);
-      color: white;
-      border-radius: 1rem;
-      padding: 1rem 0.6rem;
-      text-align: center;
-      font-weight: bold;
-      min-width: 70px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-    }
-    .countdown-item:nth-child(2) { background: linear-gradient(135deg, #ffb366, #ff8c42); }
-    .countdown-item:nth-child(3) { background: linear-gradient(135deg, #d4a5a5, #e6c3c3); }
-    .countdown-item:nth-child(4) { background: linear-gradient(135deg, #a0e7e5, #7bdff2); }
-
-    /* Table */
-    .table-custom {
-      background: white;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-    }
-    .table-custom th {
-      background: var(--peach);
-      color: white;
-      font-weight: 600;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    /* Hindi Quote */
-    .hindi-quote {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--rose);
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      margin: 2.5rem auto;
-      max-width: 90%;
-      position: relative;
-      background: rgba(255,255,255,0.7);
-      border-radius: 1rem;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    }
-    .hindi-quote::before {
-      content: "“";
-      font-size: 6rem;
-      color: var(--peach);
-      position: absolute;
-      left: 15px;
-      top: -10px;
-      opacity: 0.3;
-    }
-    .hindi-quote::after {
-      content: '';
-      width: 80px;
-      height: 4px;
-      background: var(--rose);
-      margin: 1.5rem auto;
-      display: block;
-      border-radius: 2px;
-    }
+    .hindi-quote::before{content:"“";font-size:6rem;color:var(--peach);position:absolute;left:15px;top:-10px;opacity:.3;}
+    .hindi-quote::after{content:'';width:80px;height:4px;background:var(--rose);margin:1.5rem auto;display:block;border-radius:2px;}
 
     /* Floating Menu */
-    .floating-menu {
-      position: fixed;
-      bottom: 80px;
-      right: 20px;
-      z-index: 1040;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
+    .floating-menu{
+      position:fixed;bottom:80px;right:20px;z-index:1040;
+      display:none;flex-direction:column;gap:12px;
     }
-    .floating-item {
-      background: white;
-      color: var(--rose);
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-      animation: pop 0.3s ease-out;
+    .floating-item{
+      background:#fff;color:var(--rose);width:50px;height:50px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+      box-shadow:0 6px 20px rgba(0,0,0,.2);animation:pop .3s ease-out;
     }
-    @keyframes pop {
-      0% { transform: scale(0); }
-      100% { transform: scale(1); }
+    @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+    .floating-btn{
+      position:fixed;bottom:20px;right:20px;z-index:1050;
+      background:var(--rose);color:#fff;width:60px;height:60px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:2rem;
+      box-shadow:0 8px 25px rgba(196,79,61,.5);transition:.3s;
     }
+    .floating-btn.active{transform:rotate(45deg);}
 
-    .floating-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 1050;
-      background: var(--rose);
-      color: white;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      box-shadow: 0 8px 25px rgba(196, 79, 61, 0.5);
-      transition: 0.3s;
-    }
-    .floating-btn.active {
-      transform: rotate(45deg);
-    }
+    #my_audio{display:none;}
 
-    /* Responsive */
-    @media (max-width: 576px) {
-      .title-name { font-size: 2.8rem; }
-      .section-title { font-size: 2rem; }
-      .btn-rose { font-size: 0.9rem; padding: 0.7rem 1.3rem; }
-      .countdown-item { font-size: 0.9rem; padding: 0.8rem 0.4rem; }
-      .hindi-quote { font-size: 1.1rem; padding: 2rem 1rem; }
+    @media (max-width:576px){
+      .hero h1{font-size:2.8rem;}
+      .section-title{font-size:2rem;}
+      .btn-rose{font-size:.9rem;padding:.7rem 1.3rem;}
+      .countdown-item{font-size:.9rem;padding:.8rem .4rem;}
+      .hindi-quote{font-size:1.1rem;padding:2rem 1rem;}
     }
   </style>
 </head>
 <body>
 
-  <!-- Parallax -->
-  <div class="parallax"></div>
-
-  <!-- Sakura -->
+  <!-- Sakura Falling -->
   <div class="sakura-falling" id="sakura"></div>
 
-  <div class="container py-4" style="position: relative; z-index: 1;">
+  <!-- Hero -->
+  <section class="hero">
+    <h4>OMM SHREE SHREE PRAJAPATAYE NAMAH</h4>
+    <h1>JASHOBANTA (Dusmanta)</h1>
+    <img src="assets/wedding.gif" alt="ring" width="80" class="ring-gif">
+    <h1>Shakuntala (Rakhi)</h1>
+    <p class="subtitle mt-3">Are getting married on</p>
+    <p class="lead fw-bold text-danger">
+      26 November 2025<br>
+      <small class="text-muted">Samal Niwas, Seepur, Talcher</small>
+    </p>
+  </section>
 
-    <!-- Hero -->
-    <div class="text-center my-5 fade-in">
-      <h1 class="title-name">Dusmanta</h1>
-      <img src="assets/wedding.gif" alt="ring" width="80" class="my-3 ring-gif">
-      <h1 class="title-name">Shakuntala</h1>
-      <p class="subtitle mt-3">Are getting married</p>
-      <p class="lead fw-bold text-danger">
-        26 November 2025<br>
-        <small class="text-muted">Samal Niwas, Seepur, Talcher</small>
-      </p>
-    </div>
-
-    <!-- Couple -->
-    <div class="row g-4 justify-content-center mb-5 fade-in" style="animation-delay: 0.3s;">
+  <!-- Bride & Groom -->
+  <section class="container mb-5">
+    <h2 class="section-title">Groom & Bride</h2>
+    <div class="row g-4 justify-content-center">
       <div class="col-5">
-        <img src="assets/img/10.JPG" class="img-fluid rounded-circle shadow-lg" style="border: 5px solid var(--peach);" alt="Groom">
+        <img src="assets/img/10.JPG" class="img-fluid rounded-circle shadow-lg" style="border:5px solid var(--peach);" alt="Groom">
       </div>
       <div class="col-5">
-        <img src="assets/img/9.jpg" class="img-fluid rounded-circle shadow-lg" style="border: 5px solid var(--peach);" alt="Bride">
+        <img src="assets/img/9.jpg" class="img-fluid rounded-circle shadow-lg" style="border:5px solid var(--peach);" alt="Bride">
       </div>
     </div>
+  </section>
 
-    <!-- Muhurta -->
-    <div class="card-peach fade-in" style="animation-delay: 0.5s;">
+  <!-- Muhurta -->
+  <section class="container mb-5">
+    <div class="card-peach">
       <h3 class="section-title">Muhurta</h3>
       <div class="table-responsive">
         <table class="table table-custom table-sm text-center mb-0">
           <tbody>
+            <tr><td><strong>Bratopanayan</strong></td><td>25 Nov, 11:30 AM</td></tr>
             <tr><td><strong>Mehndi</strong></td><td>25 Nov, 5:30 PM</td></tr>
             <tr><td><strong>Dance & Music</strong></td><td>25 Nov, 7:30 PM</td></tr>
             <tr><td><strong>Haldi</strong></td><td>26 Nov, 7:30 AM</td></tr>
-            <tr><td><strong>Barat</strong></td><td>26 Nov, 4:00 PM</td></tr>
-            <tr><td><strong>Reception</strong></td><td>27 Nov, 11:30 AM</td></tr>
+            <tr><td><strong>Barat</strong></td><td>26 Nov, 11:00 AM</td></tr>
+            <tr><td><strong>Reception</strong></td><td>28 Nov, 12:30 PM</td></tr>
           </tbody>
         </table>
       </div>
     </div>
+  </section>
 
-    <!-- Countdown -->
-    <div class="text-center my-5 fade-in" style="animation-delay: 0.7s;">
-      <h3 class="section-title">Countdown</h3>
-      <div class="row g-3 justify-content-center" id="countdown"></div>
-    </div>
+  <!-- Countdown -->
+  <section class="container text-center mb-5">
+    <h3 class="section-title">Day's Countdown</h3>
+    <div class="row g-3 justify-content-center" id="countdown"></div>
+  </section>
 
-    <!-- Ring Ceremony -->
-    <div class="card-peach fade-in" style="animation-delay: 0.9s;">
-      <h3 class="section-title">Ring Ceremony</h3>
+  <!-- Ring Ceremony -->
+  <section class="container mb-5">
+    <div class="card-peach">
+      <h3 class="section-title">Ring Ceremony Memories</h3>
       <div id="ringCarousel" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators">
           <button data-bs-target="#ringCarousel" data-bs-slide-to="0" class="active"></button>
@@ -331,91 +200,80 @@
           <div class="carousel-item"><img src="assets/img/4.jpg" class="d-block w-100 rounded" alt=""></div>
           <div class="carousel-item"><img src="assets/img/2.jpg" class="d-block w-100 rounded" alt=""></div>
         </div>
-        <button class="carousel-control-prev" data-bs-target="#ringCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" data-bs-target="#ringCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon"></span>
-        </button>
+        <button class="carousel-control-prev" data-bs-target="#ringCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" data-bs-target="#ringCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
       </div>
     </div>
+  </section>
 
-    <!-- Actions -->
-    <div class="text-center my-5 fade-in" style="animation-delay: 1.1s;">
-      <p class="subtitle">dinner & dancing to follow</p>
-      <div class="d-flex flex-column gap-3 align-items-center">
-        <a href="https://maps.app.goo.gl/cVqtA9HCgBTSeFRE6" target="_blank" class="btn btn-rose w-100" style="max-width: 300px;">
-          SEE THE VENUE
-        </a>
-        <a href="assets/img/card.png" download class="btn btn-rose w-100" style="max-width: 300px;">
-          DOWNLOAD INVITATION
-        </a>
-        <a href="https://calendar.google.com/calendar/u/0/r/day/2025/11/26" target="_blank" class="btn btn-rose w-100" style="max-width: 300px;">
-          SAVE THE DATE
-        </a>
-      </div>
+  <!-- Actions -->
+  <section class="container text-center mb-5">
+    <p class="subtitle">dinner & dancing to follow</p>
+    <div class="d-flex flex-column gap-3 align-items-center">
+      <a href="https://maps.app.goo.gl/zKJXN59rCYE7kshx7" target="_blank" class="btn btn-rose w-100" style="max-width:300px;">SEE THE VENUE</a>
+      <a href="assets/img/card.png" download class="btn btn-rose w-100" style="max-width:300px;">DOWNLOAD INVITATION</a>
+      <a href="https://calendar.google.com/calendar/u/0/r/day/2025/11/26" target="_blank" class="btn btn-rose w-100" style="max-width:300px;">SAVE THE DATE</a>
     </div>
+  </section>
 
-    <!-- CTA -->
-    <div class="text-center my-5 px-3 fade-in" style="animation-delay: 1.3s;">
-      <p class="small">
-        Can't wait to celebrate with you!<br>
-        <strong>Trisha, Nikun, Misty, Pihu, Aaryan, Sayam, Sahil, Sana</strong><br>
-        <a href="tel:+918908585603" class="text-decoration-none text-danger">+91 8908585603</a>
-      </p>
-    </div>
+  <!-- CTA -->
+  <section class="container text-center mb-5">
+    <p class="small">
+      Can't wait to celebrate with you!<br>
+      <strong>Litili, Som, Bubun, Omshree, Chandan, Likun, Samal Family & Relatives.</strong><br>
+      <a href="tel:+917008120747" class="text-decoration-none text-danger">contact - +91 7008120747</a>
+    </p>
+  </section>
 
-    <!-- Newsletter -->
-    <div class="card-peach fade-in" style="animation-delay: 1.5s;">
+  <!-- Newsletter (DEMO MODE) -->
+  <section class="container mb-5">
+    <div class="card-peach">
       <p class="text-center mb-3 subtitle">Save the Date!</p>
       <form id="newsletterForm" class="row g-2">
         <div class="col-8">
-          <input type="email" name="Email" class="form-control rounded-pill" placeholder="Your email" required />
+          <input type="email" class="form-control rounded-pill" placeholder="Your email" required>
         </div>
         <div class="col-4">
           <button type="submit" class="btn btn-rose w-100 rounded-pill">Join</button>
         </div>
-        <div class="col-12 text-center"><small class="loading d-none">Sending...</small></div>
       </form>
     </div>
+  </section>
 
-    <!-- Hindi Quote -->
-    <div class="hindi-quote fade-in" style="animation-delay: 1.7s;">
+  <!-- Hindi Quote -->
+  <section class="container">
+    <div class="hindi-quote">
       हल्दी है चंदन है रिश्तों का बंधन है ।<br>
       पुरा परिवार सहित आपका हार्दिक अभिनंदन है ।।
     </div>
+  </section>
 
-    <!-- Social -->
-    <div class="text-center my-5 fade-in" style="animation-delay: 1.9s;">
-      <p class="subtitle">Join us in happiness!</p>
-      <div class="d-flex justify-content-center gap-4 fs-2">
-        <i class='bx bxl-pinterest-alt text-danger'></i>
-        <i class='bx bxl-twitter text-info'></i>
-        <i class='bx bxl-instagram-alt text-warning'></i>
-        <i class='bx bxl-snapchat text-warning'></i>
-      </div>
+  <!-- Social -->
+  <section class="container text-center my-5">
+    <p class="subtitle">Join us in happiness!</p>
+    <div class="d-flex justify-content-center gap-4 fs-2">
+      <i class='bx bxl-pinterest-alt text-danger'></i>
+      <i class='bx bxl-twitter text-info'></i>
+      <i class='bx bxl-instagram-alt text-warning'></i>
+      <i class='bx bxl-snapchat text-warning'></i>
     </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="text-center py-4 text-muted small fade-in" style="animation-delay: 2.1s;">
-      Made with love by <span class="text-danger">pradhan's creation</span>
-    </footer>
-  </div>
+  <!-- Footer -->
+  <footer class="container text-center py-4 text-muted small">
+    Made with love by <span class="text-danger">pradhan's creation</span>
+  </footer>
 
   <!-- Floating Menu -->
   <div class="floating-menu" id="floatingMenu">
-    <a href="tel:+918908585603" class="floating-item"><i class='bx bx-phone'></i></a>
+    <a href="tel:+917008120747" class="floating-item"><i class='bx bx-phone'></i></a>
     <a href="javascript:window.scrollTo({top:0,behavior:'smooth'})" class="floating-item"><i class='bx bx-up-arrow-alt'></i></a>
-    <a href="#" class="floating-item" onclick="navigator.share?.({title:'Wedding',url:location.href})"><i class='bx bx-share-alt'></i></a>
+    <a href="#" class="floating-item" onclick="sharePage()"><i class='bx bx-share-alt'></i></a>
   </div>
+  <div class="floating-btn" id="floatingToggle"><i class='bx bx-plus'></i></div>
 
-  <!-- Floating Button -->
-  <div class="floating-btn" id="floatingToggle">
-    <i class='bx bx-plus'></i>
-  </div>
-
-  <!-- Hidden Audio -->
-  <audio id="weddingSong" src="./assets/mp3/song.mp3" loop></audio>
+  <!-- Hidden Music -->
+  <audio id="my_audio" src="./assets/mp3/song.mp3" loop></audio>
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -459,59 +317,66 @@
     }, 1000);
   </script>
 
-  <!-- Music: Tap Anywhere → Play Forever -->
+  <!-- Music (tap/click anywhere) -->
   <script>
-    const audio = document.getElementById('weddingSong');
+    const audio = document.getElementById('my_audio');
     let unlocked = false;
+    function unlockAudio(){
+      if(unlocked) return;
+      audio.play().then(()=>{
+        unlocked = true;
+        const toast = document.createElement('div');
+        toast.textContent='Music Playing';
+        toast.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 20px;border-radius:50px;z-index:1100;font-size:.9rem;pointer-events:none;';
+        document.body.appendChild(toast);
+        setTimeout(()=>toast.remove(),2000);
+      }).catch(()=>{});
+    }
+    document.body.addEventListener('touchstart',unlockAudio,{once:true});
+    document.body.addEventListener('click',unlockAudio,{once:true});
+  </script>
 
-    // Unlock & play on first tap
-    document.body.addEventListener('touchstart', function unlockAndPlay() {
-      if (!unlocked) {
-        audio.play().then(() => {
-          unlocked = true;
-          // Optional: show toast
-          const toast = document.createElement('div');
-          toast.textContent = 'Music Playing';
-          toast.style.position = 'fixed';
-          toast.style.bottom = '80px';
-          toast.style.left = '50%';
-          toast.style.transform = 'translateX(-50%)';
-          toast.style.background = 'rgba(0,0,0,0.8)';
-          toast.style.color = 'white';
-          toast.style.padding = '10px 20px';
-          toast.style.borderRadius = '50px';
-          toast.style.zIndex = '1100';
-          toast.style.fontSize = '0.9rem';
-          document.body.appendChild(toast);
-          setTimeout(() => toast.remove(), 2000);
-        }).catch(() => {});
-        document.body.removeEventListener('touchstart', unlockAndPlay);
-      }
-    }, { once: true });
-
-    // Floating Menu Toggle
+  <!-- Floating Menu -->
+  <script>
     const toggle = document.getElementById('floatingToggle');
     const menu = document.getElementById('floatingMenu');
-    toggle.addEventListener('click', () => {
-      const isOpen = menu.style.display === 'flex';
-      menu.style.display = isOpen ? 'none' : 'flex';
-      toggle.classList.toggle('active', !isOpen);
+    toggle.addEventListener('click',()=>{
+      const open = menu.style.display==='flex';
+      menu.style.display = open ? 'none' : 'flex';
+      toggle.classList.toggle('active',!open);
     });
   </script>
 
-  <!-- Newsletter -->
+  <!-- Share Page -->
+  <script>
+    function sharePage(){
+      if(navigator.share){
+        navigator.share({title:'Dusmanta & Shakuntala Wedding',url:location.href}).catch(()=>{});
+      }else{
+        navigator.clipboard.writeText(location.href).then(()=>{
+          Swal.fire({icon:'info',text:'Link copied!'});
+        });
+      }
+    }
+  </script>
+
+  <!-- Newsletter DEMO (No server needed) -->
   <script>
     document.getElementById('newsletterForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const loading = this.querySelector('.loading');
-      loading.classList.remove('d-none');
-      const scriptURL = 'https://calendar.google.com/calendar/u/0/r/week/2025/11/26';
-      fetch(scriptURL, { method: 'POST', body: new FormData(this) })
-        .then(() => {
-          this.reset();
-          Swal.fire({ icon: 'success', text: 'Thank you!' });
-        })
-        .finally(() => loading.classList.add('d-none'));
+      const email = this.querySelector('input[type="email"]').value;
+      if (!email.includes('@')) {
+        Swal.fire({icon:'error',text:'Please enter a valid email'});
+        return;
+      }
+      this.reset();
+      Swal.fire({
+        icon: 'success',
+        title: 'Thank You for Joining Our Celebration!',
+        // text: 'You have joined our wedding updates!',
+        // timer: 2000,
+        showConfirmButton: true
+      });
     });
   </script>
 </body>
